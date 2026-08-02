@@ -1,5 +1,6 @@
 import DownloadCard from "@/components/DownloadCard";
-import { getRelease } from "@/lib/api";
+import VersionHistory from "@/components/VersionHistory";
+import { getAllReleases } from "@/lib/api";
 
 const FEATURES = [
   { icon: "🖥️", title: "Remote control", text: "Lock, sleep, restart, or shut down your PC from your phone." },
@@ -8,7 +9,13 @@ const FEATURES = [
 ];
 
 export default async function Home() {
-  const [android, windows] = await Promise.all([getRelease("android"), getRelease("windows")]);
+  const [androidReleases, windowsReleases] = await Promise.all([
+    getAllReleases("android"),
+    getAllReleases("windows"),
+  ]);
+
+  const [androidLatest, ...androidOlder] = androidReleases;
+  const [windowsLatest, ...windowsOlder] = windowsReleases;
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
@@ -33,8 +40,14 @@ export default async function Home() {
       <section id="download" className="px-6 pb-24">
         <h2 className="mb-8 text-center text-2xl font-semibold text-white">Download</h2>
         <div className="mx-auto grid max-w-2xl grid-cols-1 gap-6 sm:grid-cols-2">
-          <DownloadCard label="Android" icon="🤖" release={android} />
-          <DownloadCard label="Windows" icon="🪟" release={windows} note="Desktop app coming soon" />
+          <div>
+            <DownloadCard label="Android" icon="🤖" release={androidLatest} />
+            <VersionHistory releases={androidOlder} />
+          </div>
+          <div>
+            <DownloadCard label="Windows" icon="🪟" release={windowsLatest} note="Desktop app coming soon" />
+            <VersionHistory releases={windowsOlder} />
+          </div>
         </div>
       </section>
     </div>
