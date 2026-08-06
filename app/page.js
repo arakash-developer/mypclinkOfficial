@@ -18,8 +18,8 @@ export default async function Home() {
   const [windowsLatest, ...windowsOlder] = windowsReleases;
 
   return (
-    <div className="flex min-h-screen flex-col bg-slate-950 text-slate-100">
-      <section className="flex flex-col items-center gap-6 px-6 pt-24 pb-16 text-center">
+    <div className="flex flex-1 flex-col bg-slate-950 text-slate-100">
+      <section className="flex flex-col items-center gap-6 px-6 pt-16 pb-16 text-center">
         <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">MyPCLink</h1>
         <p className="max-w-xl text-lg text-slate-400">
           Control your PC from anywhere. Send commands, move files and photos, and check in on your machine
