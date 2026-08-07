@@ -9,7 +9,7 @@ const FEATURES = [
 ];
 
 export const metadata = {
-  title: "myFinance — Track where your money goes",
+  title: "Myfin — Track where your money goes",
   description: "A simple Android app for logging credit and debit entries, tracking salary, and reviewing your spending.",
 };
 
@@ -20,7 +20,7 @@ export default async function MyFinance() {
   return (
     <div className="flex flex-1 flex-col bg-slate-950 text-slate-100">
       <section className="flex flex-col items-center gap-6 px-6 pt-16 pb-16 text-center">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">myFinance</h1>
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Myfin</h1>
         <p className="max-w-xl text-lg text-slate-400">
           Track where your money goes. Log credit and debit entries, keep an eye on your salary, and
           review your spending — all from your phone.

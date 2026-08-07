@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const LINKS = [
   { href: "/", label: "MyPCLink" },
-  { href: "/myfinance", label: "myFinance" },
+  { href: "/myfinance", label: "Myfin" },
 ];
 
 export default function NavBar() {
